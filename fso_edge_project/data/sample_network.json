@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "BS1": { "x": 0, "y": 4, "kind": "source" },
+    "BS2": { "x": 0, "y": 1, "kind": "source" },
+    "T1":  { "x": 2, "y": 5, "kind": "tower" },
+    "T2":  { "x": 2, "y": 2, "kind": "tower" },
+    "T3":  { "x": 4, "y": 6, "kind": "tower" },
+    "T4":  { "x": 4, "y": 3, "kind": "tower" },
+    "T5":  { "x": 4, "y": 0, "kind": "tower" },
+    "S1":  { "x": 6, "y": 5, "kind": "server" },
+    "S2":  { "x": 6, "y": 2, "kind": "server" },
+    "OLT": { "x": 8, "y": 3, "kind": "olt" }
+  },
+  "sources": ["BS1", "BS2"],
+  "servers": {
+    "S1": 22.0,
+    "S2": 18.0
+  },
+  "traffic": {
+    "BS1": 12.0,
+    "BS2": 10.0
+  },
+  "edges": [
+    { "from": "BS1", "to": "T1", "capacity": 15.0, "distance": 300 },
+    { "from": "BS1", "to": "T2", "capacity": 10.0, "distance": 500 },
+
+    { "from": "BS2", "to": "T2", "capacity": 14.0, "distance": 300 },
+    { "from": "BS2", "to": "T5", "capacity": 8.0, "distance": 650 },
+
+    { "from": "T1", "to": "T3", "capacity": 15.0, "distance": 700 },
+    { "from": "T1", "to": "T4", "capacity": 8.0, "distance": 950 },
+    { "from": "T2", "to": "T4", "capacity": 14.0, "distance": 550 },
+    { "from": "T2", "to": "T5", "capacity": 11.0, "distance": 650 },
+    { "from": "T2", "to": "T3", "capacity": 9.0, "distance": 1100 },
+    { "from": "T3", "to": "S1", "capacity": 16.0, "distance": 400 },
+    { "from": "T3", "to": "S2", "capacity": 7.0, "distance": 900 },
+    { "from": "T4", "to": "S1", "capacity": 10.0, "distance": 700 },
+    { "from": "T4", "to": "S2", "capacity": 14.0, "distance": 450 },
+    { "from": "T5", "to": "S2", "capacity": 13.0, "distance": 400 },
+
+    { "from": "S1", "to": "OLT", "capacity": 25.0, "distance": 100, "directed": true },
+    { "from": "S2", "to": "OLT", "capacity": 25.0, "distance": 100, "directed": true }
+  ]
+}
