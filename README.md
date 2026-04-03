@@ -20,8 +20,3 @@ This project is a paper-inspired simulation prototype for:
 pip install -r requirements.txt
 streamlit run app.py
 ```
-
-## Notes
-This is not the exact research-paper implementation with MILP/OMNeT.
-It is a student-friendly simulator that captures the core ideas:
-dynamic routing, weather-sensitive links, degree constraints, and edge-server load balancing.
